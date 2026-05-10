@@ -1,0 +1,361 @@
+:root {
+  color-scheme: dark;
+  --black: #03030a;
+  --panel: #090914;
+  --grid: #18f8ff;
+  --grid-soft: #116dff;
+  --yellow: #fff75a;
+  --red: #ff3158;
+  --green: #54ff81;
+  --violet: #e35cff;
+  --text: #e9fbff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, rgba(0, 0, 0, 0.1) 1px 4px),
+    conic-gradient(from 210deg at 50% 48%, rgba(255, 49, 88, 0.34), rgba(84, 255, 129, 0.2), rgba(24, 248, 255, 0.28), rgba(227, 92, 255, 0.31), rgba(255, 247, 90, 0.16), rgba(255, 49, 88, 0.34)),
+    radial-gradient(ellipse at center, #151127 0%, #03030a 62%, #000 100%);
+  background-size: 100% 4px, 180% 180%, 100% 100%;
+  background-position: 0 0, 50% 50%, 0 0;
+  color: var(--text);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  text-rendering: geometricPrecision;
+  animation: body-color-drift 14s ease-in-out infinite alternate;
+}
+
+button {
+  font: inherit;
+}
+
+.cabinet {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: clamp(10px, 2vmin, 18px);
+  background:
+    linear-gradient(115deg, rgba(255, 247, 90, 0.09), transparent 22%, rgba(24, 248, 255, 0.11) 47%, transparent 70%, rgba(255, 49, 88, 0.12)),
+    repeating-linear-gradient(90deg, rgba(24, 248, 255, 0.05) 0 1px, transparent 1px 18px),
+    linear-gradient(90deg, rgba(255, 49, 88, 0.18), transparent 16%, transparent 84%, rgba(24, 248, 255, 0.18)),
+    rgba(3, 3, 10, 0.84);
+  background-size: 220% 100%, 100% 100%, 100% 100%, 100% 100%;
+  filter: saturate(1.2);
+  animation: cabinet-sweep 7.5s ease-in-out infinite alternate;
+}
+
+.scoreboard {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(72px, 1fr));
+  gap: 8px;
+  align-items: center;
+  min-height: 52px;
+  padding: 8px clamp(8px, 2vw, 18px);
+  border: 1px solid rgba(24, 248, 255, 0.36);
+  border-radius: 8px;
+  background: rgba(4, 6, 18, 0.78);
+  box-shadow: 0 0 18px rgba(24, 248, 255, 0.12), inset 0 0 24px rgba(17, 109, 255, 0.08);
+}
+
+.scoreboard div {
+  min-width: 0;
+}
+
+.scoreboard span,
+.scoreboard strong {
+  display: block;
+  white-space: nowrap;
+  text-align: center;
+  line-height: 1;
+}
+
+.scoreboard span {
+  margin-bottom: 5px;
+  color: var(--yellow);
+  font-size: clamp(0.58rem, 1.4vw, 0.78rem);
+  letter-spacing: 0;
+}
+
+.scoreboard strong {
+  color: var(--text);
+  font-size: clamp(0.78rem, 2.4vw, 1.2rem);
+  text-shadow: 0 0 9px rgba(24, 248, 255, 0.75);
+}
+
+.screen {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  border: 1px solid rgba(84, 255, 129, 0.28);
+  border-radius: 8px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 14%, transparent),
+    conic-gradient(from 120deg at 50% 55%, rgba(255, 49, 88, 0.08), rgba(24, 248, 255, 0.08), rgba(84, 255, 129, 0.05), rgba(227, 92, 255, 0.08), rgba(255, 49, 88, 0.08)),
+    #000;
+  box-shadow:
+    0 0 34px rgba(24, 248, 255, 0.28),
+    0 0 70px rgba(227, 92, 255, 0.14),
+    inset 0 0 58px rgba(17, 109, 255, 0.16),
+    inset 0 0 130px rgba(227, 92, 255, 0.11);
+}
+
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.screen::before {
+  z-index: 2;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0) 44%),
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.075) 0 1px, transparent 1px 4px);
+  mix-blend-mode: screen;
+  opacity: 0.26;
+  animation: scan-float 5.6s linear infinite;
+}
+
+.screen::after {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse at center, transparent 0%, transparent 52%, rgba(0, 0, 0, 0.42) 100%),
+    linear-gradient(90deg, rgba(255, 49, 88, 0.08), transparent 18%, transparent 82%, rgba(24, 248, 255, 0.08));
+  box-shadow:
+    inset 0 0 42px rgba(255, 255, 255, 0.06),
+    inset 0 0 120px rgba(0, 0, 0, 0.55);
+}
+
+#gameCanvas {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  filter: saturate(1.22) contrast(1.08);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: none;
+  place-items: center;
+  align-content: center;
+  gap: 22px;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+}
+
+.overlay.is-visible {
+  display: grid;
+}
+
+.overlay h1 {
+  margin: 0;
+  color: var(--grid);
+  font-size: clamp(3.6rem, 17vmin, 11rem);
+  font-weight: 900;
+  line-height: 0.86;
+  letter-spacing: 0;
+  text-align: center;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 22px var(--grid),
+    0 0 44px var(--grid-soft);
+  animation: title-pulse 1.7s ease-in-out infinite;
+}
+
+.start-button {
+  pointer-events: auto;
+  min-width: min(240px, 70vw);
+  min-height: 52px;
+  padding: 0 30px;
+  border: 1px solid var(--yellow);
+  border-radius: 6px;
+  color: #04100a;
+  background: var(--yellow);
+  font-size: clamp(1rem, 2.6vmin, 1.35rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  box-shadow: 0 0 20px rgba(255, 247, 90, 0.5);
+  cursor: pointer;
+  animation: button-throb 1.2s ease-in-out infinite;
+}
+
+.start-button[hidden] {
+  display: none;
+}
+
+.start-button:hover,
+.start-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+  filter: brightness(1.08);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(54px, 86px));
+  justify-content: center;
+  gap: clamp(8px, 2vw, 14px);
+  min-height: 64px;
+}
+
+.icon-button {
+  width: clamp(54px, 13vmin, 78px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(24, 248, 255, 0.58);
+  border-radius: 8px;
+  color: var(--grid);
+  background: rgba(6, 9, 24, 0.82);
+  box-shadow: 0 0 16px rgba(24, 248, 255, 0.18), inset 0 0 18px rgba(17, 109, 255, 0.12);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.icon-button svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon-button.fire {
+  color: var(--green);
+  border-color: rgba(84, 255, 129, 0.65);
+  box-shadow: 0 0 16px rgba(84, 255, 129, 0.16), inset 0 0 18px rgba(84, 255, 129, 0.08);
+}
+
+.icon-button.zap {
+  color: var(--violet);
+  border-color: rgba(227, 92, 255, 0.65);
+  box-shadow: 0 0 16px rgba(227, 92, 255, 0.16), inset 0 0 18px rgba(227, 92, 255, 0.08);
+}
+
+.icon-button:hover,
+.icon-button:focus-visible,
+.icon-button.is-held {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+  background: rgba(13, 21, 46, 0.92);
+}
+
+@keyframes scan-float {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 0 64px, 0 28px;
+  }
+}
+
+@keyframes body-color-drift {
+  from {
+    background-position: 0 0, 35% 40%, 0 0;
+  }
+
+  to {
+    background-position: 0 36px, 65% 58%, 0 0;
+  }
+}
+
+@keyframes cabinet-sweep {
+  from {
+    background-position: 0% 0, 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 100% 0, 0 0, 0 0, 0 0;
+  }
+}
+
+@keyframes title-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+
+  50% {
+    filter: brightness(1.24);
+    transform: scale(1.018);
+  }
+}
+
+@keyframes button-throb {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(255, 247, 90, 0.5);
+  }
+
+  50% {
+    box-shadow: 0 0 34px rgba(255, 247, 90, 0.82), 0 0 12px rgba(84, 255, 129, 0.34);
+  }
+}
+
+@media (max-width: 700px) {
+  body {
+    overflow: auto;
+  }
+
+  .cabinet {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    grid-template-rows: auto minmax(420px, 1fr) auto;
+  }
+
+  .scoreboard {
+    grid-template-columns: repeat(3, minmax(70px, 1fr));
+  }
+
+  .scoreboard div:nth-child(4),
+  .scoreboard div:nth-child(5) {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 420px) {
+  .cabinet {
+    padding: 8px;
+    grid-template-rows: auto minmax(360px, 1fr) auto;
+  }
+
+  .scoreboard {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .controls {
+    grid-template-columns: repeat(4, minmax(48px, 1fr));
+  }
+
+  .icon-button {
+    width: 100%;
+    max-width: 70px;
+  }
+}

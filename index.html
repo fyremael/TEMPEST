@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TEMPEST</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="cabinet" aria-label="Tempest arcade game">
+      <header class="scoreboard" aria-live="polite">
+        <div>
+          <span>SCORE</span>
+          <strong id="score">000000</strong>
+        </div>
+        <div>
+          <span>WAVE</span>
+          <strong id="wave">01</strong>
+        </div>
+        <div>
+          <span>HI</span>
+          <strong id="hiScore">000000</strong>
+        </div>
+        <div>
+          <span>LIVES</span>
+          <strong id="lives">|||</strong>
+        </div>
+        <div>
+          <span>ZAP</span>
+          <strong id="zapper">READY</strong>
+        </div>
+      </header>
+
+      <section class="screen" aria-label="Game screen">
+        <canvas id="gameCanvas"></canvas>
+        <div class="overlay is-visible" id="overlay">
+          <h1 id="overlayTitle">TEMPEST</h1>
+          <button class="start-button" id="startButton" type="button">START</button>
+        </div>
+      </section>
+
+      <nav class="controls" aria-label="Arcade controls">
+        <button class="icon-button" id="leftButton" type="button" aria-label="Rotate left">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M14.8 4.5 7.3 12l7.5 7.5"></path>
+          </svg>
+        </button>
+        <button class="icon-button fire" id="fireButton" type="button" aria-label="Fire">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v18"></path>
+            <path d="M5.2 8.2 12 3l6.8 5.2"></path>
+            <path d="M7 15h10"></path>
+          </svg>
+        </button>
+        <button class="icon-button zap" id="zapButton" type="button" aria-label="Super zapper">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M13.4 2.8 5.8 13h5l-1.2 8.2 8.6-11h-5.3z"></path>
+          </svg>
+        </button>
+        <button class="icon-button" id="rightButton" type="button" aria-label="Rotate right">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9.2 4.5 16.7 12l-7.5 7.5"></path>
+          </svg>
+        </button>
+      </nav>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
